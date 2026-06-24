@@ -1,10 +1,8 @@
-export interface PriceData {
-  assetPair: string
-  price: number
-  timestamp: number
-  confidence: number
-  sources: string[]
-}
+import type { components } from './generated'
+
+export type PriceData = components['schemas']['PriceData']
+export type PriceHistoryEntry = components['schemas']['PriceHistoryEntry']
+export type PriceHistoryResponse = components['schemas']['PriceHistoryResponse']
 
 export type PriceSyncState = 'optimistic' | 'confirmed' | 'rollback' | 'synced'
 
@@ -12,18 +10,6 @@ export interface LivePriceEntry {
   data: PriceData
   syncState: PriceSyncState
   flashVersion: number
-}
-
-export interface PriceHistoryEntry {
-  price: number
-  timestamp: number
-  confidence: number
-  sources: string[]
-}
-
-export interface PriceHistoryResponse {
-  pair: string
-  history: PriceHistoryEntry[]
 }
 
 export type SourceName = 'chainlink' | 'redstone' | 'band' | 'reflector'

@@ -1,10 +1,9 @@
 /// <reference types="vite/client" />
 
-interface ImportMetaEnv {
-  readonly VITE_API_URL: string
-  readonly VITE_WS_URL: string
-  readonly VITE_ANALYTICS_URL: string
-}
+import type { Env } from './config/schema'
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface ImportMetaEnv extends Env {}
 
 interface ImportMeta {
   readonly env: ImportMetaEnv

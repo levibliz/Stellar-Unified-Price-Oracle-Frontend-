@@ -23,6 +23,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run generate-types:check
+
       - run: npm run typecheck
 
       - run: npm run lint
