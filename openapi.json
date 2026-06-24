@@ -1,0 +1,137 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Stellar Unified Price Oracle API",
+    "version": "1.0.0",
+    "description": "API for the Stellar Unified Price Oracle & Aggregator"
+  },
+  "servers": [
+    { "url": "http://localhost:3000", "description": "Local development" }
+  ],
+  "paths": {
+    "/api/prices": {
+      "get": {
+        "summary": "Get all latest prices",
+        "operationId": "getPrices",
+        "responses": {
+          "200": {
+            "description": "Array of current prices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/PriceData" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prices/{pair}": {
+      "get": {
+        "summary": "Get price for a specific pair",
+        "operationId": "getPriceByPair",
+        "parameters": [
+          {
+            "name": "pair",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Price data for the pair",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PriceData" }
+              }
+            }
+          },
+          "404": {
+            "description": "Pair not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prices/{pair}/history": {
+      "get": {
+        "summary": "Get price history for a pair",
+        "operationId": "getPriceHistory",
+        "parameters": [
+          {
+            "name": "pair",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Price history for the pair",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PriceHistoryResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PriceData": {
+        "type": "object",
+        "required": ["assetPair", "price", "timestamp", "confidence", "sources"],
+        "properties": {
+          "assetPair": { "type": "string", "description": "Trading pair identifier" },
+          "price": { "type": "number", "description": "Current price" },
+          "timestamp": { "type": "integer", "description": "Unix timestamp in milliseconds" },
+          "confidence": { "type": "number", "description": "Confidence score (0-1)" },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Oracle sources that contributed"
+          }
+        }
+      },
+      "PriceHistoryEntry": {
+        "type": "object",
+        "required": ["price", "timestamp", "confidence", "sources"],
+        "properties": {
+          "price": { "type": "number" },
+          "timestamp": { "type": "integer" },
+          "confidence": { "type": "number" },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "PriceHistoryResponse": {
+        "type": "object",
+        "required": ["pair", "history"],
+        "properties": {
+          "pair": { "type": "string" },
+          "history": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/PriceHistoryEntry" }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string" }
+        }
+      }
+    }
+  }
+}

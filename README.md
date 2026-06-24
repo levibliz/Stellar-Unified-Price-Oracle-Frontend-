@@ -30,12 +30,29 @@ A real-time dashboard for the Stellar Unified Price Oracle & Aggregator. Display
 
 ## Getting Started
 
+### Local Development
+
 ```bash
 npm install
 npm run dev
 ```
 
 The dev server starts at `http://localhost:5173` and proxies `/api` and `/ws` to `http://localhost:3000`.
+
+### Docker Development
+
+```bash
+# Start frontend with hot reload
+docker compose up frontend
+
+# Start frontend with mock API service
+docker compose --profile mock up
+
+# Production build
+docker compose build frontend-prod
+```
+
+The frontend service uses a volume mount for hot reload — changes to source files are reflected immediately.
 
 ### Environment Variables
 
@@ -45,6 +62,8 @@ Copy `.env.example` to `.env` to override defaults:
 |---|---|---|
 | `VITE_API_URL` | `/api` | REST API base URL |
 | `VITE_WS_URL` | `ws://localhost:3000` | WebSocket endpoint |
+| `VITE_ANALYTICS_URL` | (empty) | Analytics endpoint |
+| `VITE_OPENAPI_SPEC_URL` | (see `.env.example`) | OpenAPI spec URL for type generation |
 
 ## Build
 
@@ -76,13 +95,19 @@ The CI pipeline generates a [bundle-stats.html](./reports/bundle-stats.html) rep
 ## Directory Structure
 
 ```
-src/
-├── api/          # REST + WebSocket clients
-├── components/   # Reusable UI components
-├── config/       # Environment configuration
-├── hooks/        # React hooks for data fetching
-├── pages/        # Route pages
-└── types/        # TypeScript definitions
+├── Dockerfile           # Multi-stage Docker build
+├── docker-compose.yml   # Docker Compose for local dev
+├── mock-api/            # Optional mock API server
+├── nginx.conf           # Nginx config for production
+├── scripts/             # Utility scripts (OpenAPI type generation)
+├── openapi.json         # Local OpenAPI spec
+└── src/
+    ├── api/             # REST + WebSocket clients
+    ├── components/      # Reusable UI components
+    ├── config/          # Environment configuration (Zod-validated)
+    ├── hooks/           # React hooks for data fetching
+    ├── pages/           # Route pages
+    └── types/           # TypeScript definitions (partially generated)
 ```
 
 ## License
